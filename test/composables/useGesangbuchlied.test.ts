@@ -41,9 +41,9 @@ const ENDPOINT = "https://directus.test/graphql";
  * sheet music or authors — fails loudly instead of degrading at runtime.
  */
 const FIELD_SELECTION =
-  "id, status, titel, date_updated, einreicherName, externerLink, " +
-  "liedHatAenderung, liednummer2000, liednummer2026, linkCloud, " +
-  "melodieGeaendert, textGeaendert, rueckfrageAutor, " +
+  "id, status, titel, date_updated, externerLink, " +
+  "liedHatAenderung, liednummer2000, liednummer2026, " +
+  "melodieGeaendert, textGeaendert, " +
   "midi_intro { id, title, type, filename_download, filesize }, " +
   "midi_main { id, title, type, filename_download, filesize }, " +
   "midi_outro { id, title, type, filename_download, filesize }, " +

@@ -7,13 +7,6 @@
       </CardTitle>
     </CardHeader>
     <CardContent class="space-y-4">
-      <div v-if="lied.einreicherName" class="space-y-1">
-        <p class="text-sm font-medium text-muted-foreground">
-          {{ t("song.submittedBy") }}
-        </p>
-        <p class="text-sm">{{ lied.einreicherName }}</p>
-      </div>
-
       <div v-if="lied.externerLink" class="space-y-1">
         <p class="text-sm font-medium text-muted-foreground">
           {{ t("song.externalLink") }}
@@ -26,21 +19,6 @@
         >
           {{ lied.externerLink }}
           <ExternalLink class="w-3 h-3 ml-1" />
-        </a>
-      </div>
-
-      <div v-if="lied.linkCloud" class="space-y-1">
-        <p class="text-sm font-medium text-muted-foreground">
-          {{ t("song.cloudLink") }}
-        </p>
-        <a
-          :href="lied.linkCloud"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-sm text-primary hover:underline flex items-center"
-        >
-          {{ t("song.viewInCloud") }}
-          <Cloud class="w-3 h-3 ml-1" />
         </a>
       </div>
 
@@ -65,15 +43,6 @@
           <span class="text-sm">{{ t("song.melodyModified") }}</span>
         </div>
       </div>
-
-      <div v-if="lied.rueckfrageAutor" class="space-y-1">
-        <p class="text-sm font-medium text-muted-foreground">
-          {{ t("song.authorQuery") }}
-        </p>
-        <p class="text-sm text-yellow-700 dark:text-yellow-300 bg-yellow-50 dark:bg-yellow-950 p-2 rounded">
-          {{ lied.rueckfrageAutor }}
-        </p>
-      </div>
     </CardContent>
   </Card>
 </template>
@@ -81,7 +50,6 @@
 <script setup lang="ts">
 import {
   AlertTriangle,
-  Cloud,
   ExternalLink,
   FileText,
   Info,

@@ -16,21 +16,23 @@ export const useGesangbuchlied = () => {
 
   const autorFields = ["geburtsjahr", "id", "nachname", "status", "sterbejahr", "vorname"];
 
-  // Common fields for gesangbuchlied queries
+  // Common fields for gesangbuchlied queries.
+  //
+  // Only fields the member roles may read belong here. Directus rejects the
+  // WHOLE GraphQL query when one selected field is not readable for the
+  // caller's role, so an editorial-only field (einreicherName, linkCloud,
+  // rueckfrageAutor) would make every song list fail for a normal member.
   const getGesangbuchliedFields = () => [
     "id",
     "status",
     "titel",
     "date_updated",
-    "einreicherName",
     "externerLink",
     "liedHatAenderung",
     "liednummer2000",
     "liednummer2026",
-    "linkCloud",
     "melodieGeaendert",
     "textGeaendert",
-    "rueckfrageAutor",
     { midi_intro: fileFields },
     { midi_main: fileFields },
     { midi_outro: fileFields },
