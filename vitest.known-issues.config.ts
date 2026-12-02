@@ -32,7 +32,8 @@ import { defineConfig } from "vitest/config";
  * spec here, and the job goes red again on its own. See test/known-issues/README.md.
  */
 export default defineConfig({
-  plugins: [vue()],
+  // See vitest.config.ts for why absolute asset URLs are left untransformed.
+  plugins: [vue({ template: { transformAssetUrls: { includeAbsolute: false } } })],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
@@ -48,7 +49,10 @@ export default defineConfig({
     env: {
       VITE_PUBLIC_DIRECTUS_URL: "https://directus.test",
     },
+    // Kept in step with vitest.config.ts: Vitest 4 needs `mockReset` as well to
+    // get the reset-and-restore behaviour `restoreMocks` had on its own in v3.
     restoreMocks: true,
+    mockReset: true,
     unstubEnvs: true,
     unstubGlobals: true,
   },

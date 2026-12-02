@@ -14,8 +14,8 @@ beforeEach(() => {
 // The auth + offline layers log heavily on their error paths, and those paths
 // are exactly what we assert on. Silence the output but keep it a spy, so tests
 // can still assert `expect(console.warn).toHaveBeenCalled()` when the log itself
-// is the observable behaviour. `restoreMocks: true` puts the originals back
-// after each test.
+// is the observable behaviour. `restoreMocks: true` + `mockReset: true` put the
+// originals back and clear the spies after each test.
 beforeEach(() => {
   vi.spyOn(console, "log").mockImplementation(() => {});
   vi.spyOn(console, "info").mockImplementation(() => {});

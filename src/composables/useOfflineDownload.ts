@@ -589,12 +589,19 @@ export const useOfflineDownload = () => {
           }
         }
 
-        // Files in gesangbuchlied_satz_mit_melodie_und_text
-        if (
-          song.gesangbuchlied_satz_mit_melodie_und_text &&
-          Array.isArray(song.gesangbuchlied_satz_mit_melodie_und_text)
-        ) {
-          for (const f of song.gesangbuchlied_satz_mit_melodie_und_text) {
+        // Files in gesangbuchlied_satz_mit_melodie_und_text. The song query
+        // does not select this field and the member roles may not read it, so
+        // it is absent from the generated type and never set in practice;
+        // kept so an older cached song shape is still handled.
+        const satz = (
+          song as Gesangbuchlied & {
+            gesangbuchlied_satz_mit_melodie_und_text?: Array<{
+              directus_files_id?: { id?: string; type?: string } | null;
+            } | null> | null;
+          }
+        ).gesangbuchlied_satz_mit_melodie_und_text;
+        if (satz && Array.isArray(satz)) {
+          for (const f of satz) {
             note(f?.directus_files_id?.id, f?.directus_files_id?.type);
           }
         }
